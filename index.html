@@ -1,0 +1,243 @@
+<script>
+  atOptions = {
+    'key' : '2890762e058dec81ab9eba7a8250d495',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/2890762e058dec81ab9eba7a8250d495/invoke.js"></script>
+
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas Wishes</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    background:linear-gradient(135deg,#0b1d2a,#16354d,#0b1d2a);
+    font-family:Segoe UI, sans-serif;
+    text-align:center;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+.container{
+    padding:18px;
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    font-size:34px;
+    animation:shake 1.8s infinite;
+}
+
+@keyframes shake{
+    0%,100%{transform:translateX(0);}
+    25%{transform:translateX(-4px);}
+    50%{transform:translateX(4px);}
+    75%{transform:translateX(-4px);}
+}
+
+.gif img{
+    width:90%;
+    max-width:360px;
+    border-radius:18px;
+    box-shadow:0 0 20px red;
+    margin:15px 0;
+}
+
+.wish{
+    font-size:18px;
+    animation:glow 2s infinite;
+    margin-bottom:10px;
+}
+
+@keyframes glow{
+    0%{text-shadow:0 0 5px red;}
+    50%{text-shadow:0 0 18px gold;}
+    100%{text-shadow:0 0 5px red;}
+}
+
+input{
+    width:85%;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    text-align:center;
+    margin-top:12px;
+    outline:none;
+}
+
+#result{
+    margin-top:15px;
+    font-size:18px;
+    animation:float 2s infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-6px);}
+    100%{transform:translateY(0);}
+}
+
+button{
+    margin-top:18px;
+    padding:14px 26px;
+    border:none;
+    border-radius:30px;
+    background:#25D366;
+    color:#fff;
+    font-size:18px;
+    cursor:pointer;
+    animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+}
+
+/* Snow */
+.snow{
+    position:fixed;
+    top:-10px;
+    font-size:14px;
+    animation:snowfall linear infinite;
+}
+@keyframes snowfall{
+    to{transform:translateY(110vh);}
+}
+
+/* Fireworks */
+.firework{
+    position:fixed;
+    width:6px;
+    height:6px;
+    background:gold;
+    border-radius:50%;
+    animation:explode 1.2s forwards;
+}
+@keyframes explode{
+    from{transform:scale(0);opacity:1;}
+    to{transform:scale(8);opacity:0;}
+}
+</style>
+</head>
+
+<body onclick="playMusic()">
+
+<!-- 🎵 Background Music -->
+<audio id="music" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<!-- Snow -->
+<script>
+for(let i=0;i<40;i++){
+ let s=document.createElement("div");
+ s.className="snow";
+ s.innerHTML="❄";
+ s.style.left=Math.random()*100+"vw";
+ s.style.animationDuration=(3+Math.random()*5)+"s";
+ s.style.opacity=Math.random();
+ document.body.appendChild(s);
+}
+</script>
+
+<!-- Fireworks -->
+<script>
+setInterval(()=>{
+ let f=document.createElement("div");
+ f.className="firework";
+ f.style.left=Math.random()*100+"vw";
+ f.style.top=Math.random()*60+"vh";
+ document.body.appendChild(f);
+ setTimeout(()=>f.remove(),1200);
+},900);
+</script>
+
+<div class="container">
+<h1>🎄 Merry Christmas 🎅✨</h1>
+
+<div class="gif">
+<img src="https://media.giphy.com/media/JRc1DKNEpnSvlZylXY/giphy.gif">
+</div>
+
+<div class="wish">
+🎁 Aapko aur aapke parivaar ko Merry Christmas ki hardik shubhkamnaye 🎁
+</div>
+
+<input id="name" placeholder="✍️ Apna naam likhiye" onkeyup="generateWish()">
+
+<div id="result"></div>
+
+<button onclick="share()">📲 WhatsApp Par Share Kare</button>
+</div>
+
+<script>
+let musicPlayed=false;
+function playMusic(){
+ if(!musicPlayed){
+   document.getElementById("music").play();
+   musicPlayed=true;
+ }
+}
+
+/* Auto wish generate */
+function generateWish(){
+ let n=document.getElementById("name").value;
+ if(n===""){
+   document.getElementById("result").innerHTML="";
+   return;
+ }
+ document.getElementById("result").innerHTML=
+ "✨ <b>"+n+
+ "</b> ne aapko aur aapke parivaar ko Merry Christmas ki dher sari shubhkamnaye bheji hai 🎄🎁";
+}
+
+function share(){
+ let n=document.getElementById("name").value || "Kisi Apne";
+ generateWish();
+
+ let msg=
+ "🎄 Merry Christmas 🎅✨%0A%0A"+
+ "🎁 Aapko aur aapke parivaar ko Merry Christmas ki hardik shubhkamnaye 🎁%0A%0A"+
+ n+" ne aapko aur aapke parivaar ko Merry Christmas ki dher sari shubhkamnaye bheji hai 🎉🎄";
+
+ window.open("https://wa.me/?text="+msg,"_blank");
+}
+</script>
+
+</body>
+</html>
+
+
+<script>
+  atOptions = {
+    'key' : '2890762e058dec81ab9eba7a8250d495',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/2890762e058dec81ab9eba7a8250d495/invoke.js"></script>
+
+<script>
+  atOptions = {
+    'key' : '2890762e058dec81ab9eba7a8250d495',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/2890762e058dec81ab9eba7a8250d495/invoke.js"></script>
